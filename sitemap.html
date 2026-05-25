@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4RCE1SG0RF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4RCE1SG0RF');
+</script>
+<meta charset="UTF-8">
+<title>Sitemap meteo montagne</title>
+
+
+
+
+<link rel="stylesheet" href="css/livre.css">
+<style>
+body {
+    font-family: Verdana, sans-serif;
+    margin: 20px;
+}
+#sitemap {max-width:600px;
+margin: 30px auto;
+
+
+}
+h1 {
+    margin-bottom: 20px;
+	color: #0066cc;
+}
+
+ul {
+    list-style-type: none;
+    padding-left: 15px;
+}
+
+li {
+    margin: 4px 0;
+}
+
+a {
+    text-decoration: none;
+    color: #0066cc;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* indentation visuelle */
+.level-1 { font-weight: bold; font-size: 1.2em; }
+.level-2 { margin-left: 10px; }
+.level-3 { margin-left: 20px; }
+.level-4 { margin-left: 30px; }
+.Style1 {color: #999999}
+.Style2 {
+	font-size: 14px
+}
+</style>
+</head>
+
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PNTPDLVF"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div align="center">
+  <img src="images/images_livre/logo.png" class="zoomable" style ="height:50px;">
+  <div><strong class="violet Style1 Style2">Arborescence de l'ex<br>
+</strong>
+<br>
+<h1 align="center">"Petit Manuel de Météo Montagne"</h1></div>
+</div>
+
+<div id="sitemap">Chargement...</div>
+
+<script>
+fetch("index.html") // 👉 mets ici le bon nom de ta page
+.then(response => response.text())
+.then(html => {
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, "text/html");
+
+    const headers = doc.querySelectorAll("h1, h2, h3, h4");
+
+    let htmlOutput = "";
+    let currentLevel = 0;
+
+    headers.forEach((el) => {
+
+        let level = parseInt(el.tagName.substring(1));
+        let text = el.textContent.trim();
+
+        let id = null;
+
+        // 🔥 priorité à la section parente
+        let section = el.closest("section");
+        if (section && section.id) {
+            id = section.id;
+        }
+
+        // fallback sur le titre lui-même
+        if (!id && el.id) {
+            id = el.id;
+        }
+
+        if (!id) return;
+
+        // gestion hiérarchie
+        while (level > currentLevel) {
+            htmlOutput += "<ul>";
+            currentLevel++;
+        }
+
+        while (level < currentLevel) {
+            htmlOutput += "</ul>";
+            currentLevel--;
+        }
+
+        htmlOutput += `<li class="level-${level}">
+            <a href="index.html#${id}">${text}</a>
+        </li>`;
+    });
+
+    // fermer les listes restantes
+    while (currentLevel > 0) {
+        htmlOutput += "</ul>";
+        currentLevel--;
+    }
+
+    document.getElementById("sitemap").innerHTML = htmlOutput;
+})
+.catch(error => {
+    document.getElementById("sitemap").innerHTML =
+        "Erreur de chargement (vérifie que tu utilises un serveur)";
+    console.error(error);
+});
+</script>
+
+</body>
+</html>
